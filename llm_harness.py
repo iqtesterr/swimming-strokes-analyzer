@@ -178,7 +178,10 @@ freestyle
 <output>
 Return JSON with one field named "answer", containing one label from above.
 </output>""",
-    # SCHEMA already defines the labels, so do not repeat them in the prompt.
+    # change: SCHEMA already defines the labels, so do not repeat them in the prompt
+    #         remove useless cues
+    # hypothesis: should produce a better result, intuitively less cue means less noise,
+    #             which the output may be less shifted by the prompts
     "v6": """<task>
 Classify the swimming stroke shown in these 16 frames from a single three seconds video.
 </task>
@@ -349,7 +352,7 @@ def test_set(version):
 
 if __name__ == "__main__":
     if len(sys.argv) == 1:
-        compare([SELECTED_PROMPT], "train")
+        compare(list(PROMPTS), "train")
     elif sys.argv[1] == "val":
         compare(sys.argv[2:], "validation")
     elif sys.argv[1] == "test":
